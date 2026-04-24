@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI API 买前算｜1 元 Token（词元）能用多少次？中转 API 费用验算器</title>
+    <meta
+      name="description"
+      content="准备买 AI API 或中转站额度？输入充值金额、输入 Token 单价和输出 Token 单价，估算 1 元能问多少次，并查看下单前透明度检查清单。"
+    >
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar reveal-item">
+        <a class="brand" href="#page-title" aria-label="回到 AI API 买前算">
+          <span class="brand-mark">算</span>
+          <span>
+            <strong>AI API 买前算</strong>
+            <small>不卖 API，只帮你算明白</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="页面导航">
+          <a href="#calculator-form">开始计算</a>
+          <a href="#token-primer-title">Token 是什么</a>
+          <a href="#checklist-title">下单检查</a>
+        </nav>
+      </header>
+
+      <section class="hero reveal-item" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="hero-badge">给第一次买 API 额度的新手 · 买前估算 · 免费使用</p>
+          <h1 id="page-title">
+            <span>充值前，先算清</span>
+            <span>1 元 Token（词元）能用几次</span>
+          </h1>
+          <p class="hero-subtitle">
+            适合准备买 AI API、中转站余额，或把 Cursor / Claude Code / Codex 接上 API 的学生、副业人和刚入门开发者。
+          </p>
+          <div class="hero-actions" aria-label="主要操作">
+            <a href="#calculator-form">开始计算</a>
+            <a href="#token-primer-title">了解 Token（词元）</a>
+          </div>
+          <div class="hero-stats" aria-label="产品特点">
+            <div>
+              <strong>3</strong>
+              <span>新手入口</span>
+            </div>
+            <div>
+              <strong>2</strong>
+              <span>关键单价</span>
+            </div>
+            <div>
+              <strong>6</strong>
+              <span>下单检查</span>
+            </div>
+            <div>
+              <strong>0</strong>
+              <span>无需注册</span>
+            </div>
+          </div>
+        </div>
+        <aside class="hero-ledger" aria-label="Token 简明解释">
+          <strong>把它想成 AI 的“流量账单”</strong>
+          <p>你发给 AI 的内容会消耗输入 Token（词元），AI 回答你的内容会消耗输出 Token（词元）。这里按商家给你的单价做买前估算。</p>
+        </aside>
+      </section>
+
+      <section class="workbench reveal-item" aria-label="AI token 费用计算工作台">
+        <form class="calculator" id="calculator-form" novalidate>
+          <div class="section-title">
+            <p class="eyebrow">第一步</p>
+            <h2>你现在手里有什么信息？</h2>
+            <p>先从你知道的东西开始，不需要先学完所有计费名词。</p>
+          </div>
+
+          <div class="entry-paths" aria-label="新手入口">
+            <button class="entry-card" type="button" data-entry="amount">
+              <span class="entry-index">01</span>
+              <strong>我只知道充值金额</strong>
+              <span>先拿到输入、输出单价</span>
+            </button>
+            <button class="entry-card" type="button" data-entry="pricing">
+              <span class="entry-index">02</span>
+              <strong>我有商家价格表</strong>
+              <span>直接填“元 / 1M token”</span>
+            </button>
+            <button class="entry-card" type="button" data-entry="log">
+              <span class="entry-index">03</span>
+              <strong>我有扣费记录</strong>
+              <span>检查后台是否给明细</span>
+            </button>
+          </div>
+
+          <div class="field-grid" aria-label="价格输入">
+            <label class="field">
+              <span>充值金额（元）</span>
+              <input
+                id="amount-rmb"
+                name="amountRmb"
+                type="number"
+                min="0"
+                step="0.01"
+                inputmode="decimal"
+                value="1"
+                required
+              >
+            </label>
+
+            <label class="field">
+              <span>输入 token 单价（元 / 1M）</span>
+              <small>你发给 AI 的内容怎么收费</small>
+              <input
+                id="input-price"
+                name="inputPrice"
+                type="number"
+                min="0"
+                step="0.0001"
+                inputmode="decimal"
+                value="7"
+                required
+              >
+            </label>
+
+            <label class="field">
+              <span>输出 token 单价（元 / 1M）</span>
+              <small>AI 回答你的内容怎么收费</small>
+              <input
+                id="output-price"
+                name="outputPrice"
+                type="number"
+                min="0"
+                step="0.0001"
+                inputmode="decimal"
+                value="35"
+                required
+              >
+            </label>
+          </div>
+
+          <div class="beginner-help" id="beginner-help">
+            <div>
+              <strong>只知道充值金额？还缺两个关键数。</strong>
+              <p>找卖你 API 的商家客服问，或者去它的官网、文档、价格页找“输入 token 单价”和“输出 token 单价”。没有这两个数，就没法验算。</p>
+            </div>
+            <button class="secondary-action" type="button" id="show-copy-template">去哪找价格？</button>
+          </div>
+
+          <div class="copy-template" id="copy-template" hidden>
+            <div class="price-paths">
+              <div>
+                <strong>问什么客服？</strong>
+                <p>这里指卖你中转 API、API key、Claude/OpenAI 接口额度的商家客服，不是 OpenAI 或 Claude 官方客服。</p>
+              </div>
+              <div>
+                <strong>官网哪里找？</strong>
+                <p>看帮助中心、文档、价格页、计费说明里的“元 / 1M token”“输入价格”“输出价格”“倍率”。</p>
+              </div>
+            </div>
+            <p class="copy-title">可以直接发给商家客服：</p>
+            <blockquote id="support-question">
+              我想算一下 1 元大概能用多少次。请问这个模型每 100 万输入 token 多少钱？每 100 万输出 token 多少钱？后台能不能看到每次请求的输入 token、输出 token 和扣费明细？
+            </blockquote>
+            <p>拿到这两个“元 / 1M token”的数字后，再填进上面的两个价格框。</p>
+          </div>
+
+          <fieldset class="scenario-group">
+            <legend>选择一个最像你的使用场景</legend>
+            <label>
+              <input type="radio" name="scenario" value="ordinary_chat" checked>
+              <span>
+                <strong>普通聊天</strong>
+                <small>约 500 输入 + 800 输出 token</small>
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="scenario" value="ai_coding">
+              <span>
+                <strong>Cursor / Claude Code 写代码</strong>
+                <small>约 2000 输入 + 4000 输出 token</small>
+              </span>
+            </label>
+            <label>
+              <input type="radio" name="scenario" value="agent_task">
+              <span>
+                <strong>Agent 自动任务</strong>
+                <small>约 12000 输入 + 8000 输出 token</small>
+              </span>
+            </label>
+          </fieldset>
+
+          <button class="primary-action" type="submit">计算能问多少次</button>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </form>
+
+        <aside class="result-panel" aria-live="polite" aria-label="计算结果">
+          <div class="result-header">
+            <p class="eyebrow">第二步</p>
+            <h2>买前账单</h2>
+            <p>先用估算建立心理价位，再去看商家后台是否透明。</p>
+          </div>
+
+          <div class="result-empty" id="result-empty">
+            <span class="result-icon">¥</span>
+            <p>填好充值金额、输入单价、输出单价后，点“计算能问多少次”。</p>
+          </div>
+
+          <div class="result-content" id="result-content" hidden>
+            <p class="result-label">按当前价格估算</p>
+            <p class="result-main" id="estimated-uses">约能问 0 次</p>
+            <div class="result-metrics">
+              <div>
+                <span>每次约</span>
+                <strong id="total-cost">0 元</strong>
+              </div>
+              <div>
+                <span>输入成本</span>
+                <strong id="input-cost">0 元</strong>
+              </div>
+              <div>
+                <span>输出成本</span>
+                <strong id="output-cost">0 元</strong>
+              </div>
+            </div>
+            <p class="result-note" id="scenario-note"></p>
+          </div>
+
+          <div class="result-warning">
+            <strong>边界说明</strong>
+            <p>这只是数学估算。真实扣费要看服务商日志、上下文长度、缓存、工具调用和模型规则。</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="token-primer reveal-item" aria-labelledby="token-primer-title">
+        <div class="primer-copy">
+          <p class="eyebrow">先把黑话翻译成人话</p>
+          <h2 id="token-primer-title">为什么 AI 要按 Token（词元）收费？</h2>
+          <p>
+            AI 不是按“问一次”固定收费。它每次都要先读你的内容，再生成回答。读进去的是输入 Token（词元），写出来的是输出 Token（词元）。
+          </p>
+        </div>
+        <details class="token-details">
+          <summary>展开看：Token 到底是什么？</summary>
+          <div class="token-primer-grid">
+            <div>
+              <strong>Token（词元）是什么？</strong>
+              <span>AI 会先把文字切成更小的片段，再处理这些片段。这些片段就是 Token（词元）。</span>
+            </div>
+            <div>
+              <strong>为什么要用 Token（词元）？</strong>
+              <span>模型只能处理数字。文字先被切成 Token（词元），再变成数字，AI 才能计算并生成回答。</span>
+            </div>
+            <div>
+              <strong>它和字数一样吗？</strong>
+              <span>不一样。中文、英文、代码、标点都会影响切分方式，所以页面结果是估算，不是精确账单。</span>
+            </div>
+            <div>
+              <strong>Token 现在更推荐译为“词元”</strong>
+              <span>全国科技名词委已优先推荐把人工智能领域的 token 译为“词元”。商家价格表里通常仍写 token。</span>
+            </div>
+            <div>
+              <strong>1M token 是多少？</strong>
+              <span>1M token 就是 100 万 Token（词元）。商家写“元 / 1M token”，意思是每处理 100 万 Token（词元）多少钱。</span>
+            </div>
+            <div>
+              <strong>小白记住一句话</strong>
+              <span>你发得越长，输入越贵；AI 回得越长，输出越贵；连续聊天越久，上下文也可能越贵。</span>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="formula-section reveal-item" aria-labelledby="formula-title">
+        <div>
+          <p class="eyebrow">计算口径</p>
+          <h2 id="formula-title">这个结果怎么算出来？</h2>
+        </div>
+        <div class="formula-box">
+          <code>每次成本 = 输入 token / 1,000,000 × 输入单价 + 输出 token / 1,000,000 × 输出单价</code>
+          <code>能问次数 = 充值金额 ÷ 每次成本</code>
+        </div>
+      </section>
+
+      <section class="checklist-section reveal-item" aria-labelledby="checklist-title">
+        <div class="checklist-copy">
+          <p class="eyebrow">第三步</p>
+          <h2 id="checklist-title">下单前问清楚这 6 件事</h2>
+          <p>如果前 5 项都说不清，先别急着大额充值。小额试用，留意每次请求的 token 和扣费明细。</p>
+        </div>
+        <div class="checklist-grid">
+          <label><input type="checkbox"> 是否公开输入 token 单价？</label>
+          <label><input type="checkbox"> 是否公开输出 token 单价？</label>
+          <label><input type="checkbox"> 是否能看到每次请求的 token 明细？</label>
+          <label><input type="checkbox"> 是否能看到每次请求扣了多少钱？</label>
+          <label><input type="checkbox"> 是否说明“倍率”和余额怎么换算？</label>
+          <label><input type="checkbox"> 是否只说“很便宜、够用很久”，但不给数字？</label>
+        </div>
+      </section>
+
+      <section class="faq reveal-item" aria-labelledby="faq-title">
+        <p class="eyebrow">常见疑问</p>
+        <h2 id="faq-title">新手最容易卡住的问题</h2>
+        <details open>
+          <summary>1M token，也就是 100 万 Token（词元），是什么？</summary>
+          <p>Token（词元）是 AI 处理文字的基本小单位。1M token 就是 100 万 Token（词元）。不同模型、中文英文、代码和标点都会影响实际数量，所以这里只做估算。</p>
+        </details>
+        <details>
+          <summary>我只用豆包、Kimi、DeepSeek 免费聊天，需要懂 Token 吗？</summary>
+          <p>暂时不需要。只有当你开始买 API、接入 Cursor / Claude Code / Codex，或者使用中转站余额时，Token（词元）才会直接影响你的花费。</p>
+        </details>
+        <details>
+          <summary>为什么越聊越贵？</summary>
+          <p>因为模型不只看你最后一句话，还常常要读前面的上下文。回答越长，输出 token 越多；很多模型的输出 token 也比输入 token 贵。</p>
+        </details>
+        <details>
+          <summary>为什么 Agent 自动任务可能更烧钱？</summary>
+          <p>Agent 不是问一句答一句。它可能会拆任务、读文件、写代码、检查结果、再修一轮。一次表面上的任务，背后可能触发很多次 API 调用。</p>
+        </details>
+        <details>
+          <summary>这个工具能证明商家没乱扣吗？</summary>
+          <p>不能。它只能按你输入的价格做验算，帮你判断“大概应该扣多少”。如果后台实际扣费长期明显偏离估算，你应该要求商家提供请求日志和 token 明细。</p>
+        </details>
+        <details>
+          <summary>为什么先不做全模型价格大全？</summary>
+          <p>模型价格、汇率、中转倍率、缓存和长上下文规则都会变。第一版先帮你看懂自己手上的价格表，避免为了“全”而牺牲准确和维护。</p>
+        </details>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
